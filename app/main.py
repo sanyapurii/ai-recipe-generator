@@ -4,13 +4,10 @@ from typing import List, Dict, Any
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.services.recipe_service import (
-    build_smart_image_urls,
-    estimate_nutrition,
     get_recipe_by_id,
     recommend_recipes,
     search_recipes_by_dish_name,
 )
-from app.services.llm_recipe_service import generate_recipe_with_llm
 
 app = FastAPI()
 
@@ -35,29 +32,6 @@ def home():
     return {"message": "AI Recipe Generator backend is running"}
 
 
-def enrich_ai_recipe(recipe: Dict[str, Any], servings: int) -> Dict[str, Any]:
-    recipe["id"] = "ai-generated"
-    recipe["image_urls"] = build_smart_image_urls(recipe)
-    recipe["image_url"] = recipe["image_urls"][0]
-    recipe["image_alt"] = f"Photo of {recipe.get('name', 'AI generated recipe')}"
-    recipe["nutrition"] = estimate_nutrition(recipe.get("ingredients", []), servings)
-    return recipe
-
-
-def maybe_generate_ai_recipe(data: RequestData, context_recipes: List[Dict[str, Any]]) -> tuple[Any, str]:
-    try:
-        recipe = generate_recipe_with_llm(
-            ingredients=data.ingredients,
-            preferences=data.preferences,
-            servings=data.servings,
-            dish_name=data.dish_name.strip(),
-            context_recipes=context_recipes,
-        )
-        return enrich_ai_recipe(recipe, data.servings), ""
-    except RuntimeError as exc:
-        return None, str(exc)
-
-
 @app.post("/generate")
 def generate(data: RequestData):
     if data.dish_name.strip():
@@ -68,12 +42,9 @@ def generate(data: RequestData):
             servings=data.servings
         )
         recipe = get_recipe_by_id(recipes[0]["id"], data.servings) if recipes else None
-        ai_recipe, llm_error = maybe_generate_ai_recipe(data, recipes)
         return {
             "recipes": recipes,
             "recipe": recipe,
-            "ai_recipe": ai_recipe,
-            "llm_error": llm_error,
             "search_type": "dish_name"
         }
 
@@ -82,8 +53,7 @@ def generate(data: RequestData):
         preferences=data.preferences,
         servings=data.servings
     )
-    ai_recipe, llm_error = maybe_generate_ai_recipe(data, recipes)
-    return {"recipes": recipes, "ai_recipe": ai_recipe, "llm_error": llm_error}
+    return {"recipes": recipes}
 
 
 @app.get("/recipe/{recipe_id}")

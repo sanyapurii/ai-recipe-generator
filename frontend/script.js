@@ -341,20 +341,6 @@ function renderFullRecipe(recipe, heading = "") {
     `;
 }
 
-function renderLlmNotice(errorMessage) {
-    if (!errorMessage) {
-        return "";
-    }
-
-    return `
-        <div class="recipe-card llm-notice">
-            <h3>LLM recipe not shown</h3>
-            <p>${errorMessage}</p>
-            <small>Dataset recipes are still available below.</small>
-        </div>
-    `;
-}
-
 async function generate() {
     try {
         const dishName = document.getElementById("dishNameInput").value.trim();
@@ -393,11 +379,6 @@ async function generate() {
         const data = await response.json();
         const outputDiv = document.getElementById("output");
 
-        if ((!data.recipes || data.recipes.length === 0) && data.ai_recipe) {
-            outputDiv.innerHTML = renderFullRecipe(data.ai_recipe, "OpenAI LLM recipe");
-            return;
-        }
-
         if (!data.recipes || data.recipes.length === 0) {
             outputDiv.innerHTML = `<div class="recipe-card"><h3>No matching recipes found for that search.</h3></div>`;
             return;
@@ -406,7 +387,6 @@ async function generate() {
         if (data.search_type === "dish_name" && data.recipe) {
             const recipe = data.recipe;
             outputDiv.innerHTML = `
-                ${data.ai_recipe ? renderFullRecipe(data.ai_recipe, "OpenAI LLM recipe") : renderLlmNotice(data.llm_error)}
                 ${renderFullRecipe(recipe, `Best dataset match for "${dishName}"`)}
                 <h2>Other close matches</h2>
                 ${data.recipes.slice(1).map(recipe => `
@@ -431,7 +411,6 @@ async function generate() {
             : "Recommended recipes";
 
         outputDiv.innerHTML = `
-            ${data.ai_recipe ? renderFullRecipe(data.ai_recipe, "OpenAI LLM recipe") : renderLlmNotice(data.llm_error)}
             <h2>${heading}</h2>
             ${data.recipes.map(recipe => `
                 <div class="recipe-card" onclick="getRecipe(${recipe.id})">
