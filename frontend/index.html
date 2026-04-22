@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeAI - Smart Kitchen Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="app-shell">
+            <div class="top-bar">
+                <div class="brand">
+                    <div class="brand-icon">🍳</div>
+                    <div>
+                        <h1>RecipeAI</h1>
+                        <p>SMART KITCHEN ASSISTANT</p>
+                    </div>
+                </div>
+
+                <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">☀️</button>
+            </div>
+
+            <section class="section">
+                <label class="section-label">DISH NAME</label>
+                <div class="ingredient-input-row">
+                    <input
+                        type="text"
+                        id="dishNameInput"
+                        placeholder="e.g. biryani, aloo gobi, pasta, pancakes..."
+                    />
+                    <button id="voiceButton" class="voice-btn primary field-voice-btn" onclick="startVoiceAssistant()">🎙</button>
+                </div>
+                <p id="voiceStatus" class="voice-status">Tap the mic in this field and say a dish name, or say "ingredients chicken, rice, tomato".</p>
+                <div class="field-voice-actions">
+                    <button class="voice-btn secondary" onclick="readCurrentRecipe()">🔊 Read recipe</button>
+                    <button class="voice-btn secondary" onclick="stopVoice()">Stop</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">INGREDIENTS YOU HAVE</label>
+                <div class="ingredient-input-row">
+                    <input
+                        type="text"
+                        id="ingredientInput"
+                        placeholder="e.g. chicken, spinach, eggs, olive oil..."
+                        onkeydown="handleIngredientKey(event)"
+                    />
+                    <button class="add-btn" onclick="addIngredient()">+</button>
+                </div>
+                <div id="ingredientList" class="ingredient-tags"></div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">DIETARY PREFERENCE</label>
+                <div class="goal-grid" id="dietary">
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="balanced">
+                        <div class="goal-emoji">⚖️</div>
+                        <div class="goal-title">Balanced</div>
+                        <div class="goal-subtitle">Everyday nutrition</div>
+                    </div>
+
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="vegetarian">
+                        <div class="goal-emoji">🥦</div>
+                        <div class="goal-title">Vegetarian only</div>
+                        <div class="goal-subtitle">Hide chicken, meat & fish</div>
+                    </div>
+
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="high-protein">
+                        <div class="goal-emoji">💪</div>
+                        <div class="goal-title">High protein</div>
+                        <div class="goal-subtitle">Gym & muscle goals</div>
+                    </div>
+
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="low-calorie">
+                        <div class="goal-emoji">🔥</div>
+                        <div class="goal-title">Low calorie</div>
+                        <div class="goal-subtitle">Weight loss</div>
+                    </div>
+
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="street-food">
+                        <div class="goal-emoji">🌮</div>
+                        <div class="goal-title">Healthy street food</div>
+                        <div class="goal-subtitle">Cravings, guilt-free</div>
+                    </div>
+
+                    <div class="goal-card" onclick="selectSingleCard(this, 'dietary')" data-value="low-carb">
+                        <div class="goal-emoji">🥑</div>
+                        <div class="goal-title">Keto / low carb</div>
+                        <div class="goal-subtitle">Minimal carbs</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">FLAVOUR PROFILE</label>
+                <div class="chip-row" id="flavour">
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="spicy">Spicy</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="sweet">Sweet</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="tangy">Tangy</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="smoky">Smoky</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="mild">Mild</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'flavour')" data-value="savory">Savory</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">CUISINE</label>
+                <div class="chip-row" id="cuisine">
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="indian">Indian</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="italian">Italian</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="chinese">Chinese</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="mexican">Mexican</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="thai">Thai</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="american">American</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'cuisine')" data-value="french">French</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">MEAL TYPE</label>
+                <div class="chip-row" id="meal">
+                    <button class="chip" onclick="selectSingleChip(this, 'meal')" data-value="breakfast">Breakfast</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'meal')" data-value="lunch">Lunch</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'meal')" data-value="dinner">Dinner</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'meal')" data-value="snack">Snack</button>
+                    <button class="chip" onclick="selectSingleChip(this, 'meal')" data-value="dessert">Dessert</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">SERVINGS</label>
+                <div class="slider-wrap">
+                    <span id="servingValue">2</span>
+                    <input
+                        type="range"
+                        id="servings"
+                        min="1"
+                        max="10"
+                        value="2"
+                        oninput="updateServings(this.value)"
+                    />
+                </div>
+            </section>
+
+            <section class="section">
+                <label class="section-label">TELL THE AI MORE (OPTIONAL)</label>
+                <textarea
+                    id="extraPrompt"
+                    placeholder="e.g. I'm bulking and train 5 days a week, need high protein daily, prefer Indian spices, avoid too much oil..."
+                ></textarea>
+            </section>
+
+            <button class="generate-btn" onclick="generate()">✦ Generate recipes</button>
+
+            <section id="output" class="results"></section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

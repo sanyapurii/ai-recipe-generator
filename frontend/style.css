@@ -1,0 +1,457 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* DARK THEME DEFAULT */
+body.dark {
+    background: #050505;
+    color: #f5f1e8;
+}
+
+body.dark .page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(255, 204, 102, 0.08), transparent 20%),
+        radial-gradient(circle at top right, rgba(255, 153, 51, 0.06), transparent 18%),
+        #050505;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+}
+
+body.dark .app-shell {
+    width: 100%;
+    max-width: 980px;
+}
+
+body.dark .brand h1 {
+    color: #f5f1e8;
+}
+
+body.dark .brand p,
+body.dark .section-label,
+body.dark .goal-subtitle,
+body.dark .recipe-card small,
+body.dark .voice-status {
+    color: #8f8776;
+}
+
+body.dark .brand-icon,
+body.dark .goal-card,
+body.dark .ingredient-input-row input,
+body.dark textarea,
+body.dark .chip,
+body.dark .recipe-card,
+body.dark .add-btn,
+body.dark .theme-toggle,
+body.dark .voice-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #232323;
+    color: #f5f1e8;
+}
+
+body.dark .goal-card.active,
+body.dark .chip.active {
+    border-color: #caa94a;
+    background: linear-gradient(135deg, #d6b24a, #b38a2d);
+    color: #16120a;
+}
+
+body.dark .tag {
+    background: linear-gradient(135deg, #d5b14d, #b9932f);
+    color: #1d170a;
+}
+
+body.dark .generate-btn {
+    background: linear-gradient(135deg, #d6b24a, #b58b31);
+    color: #100c05;
+}
+
+body.dark .voice-btn.primary,
+body.dark .voice-btn.listening {
+    background: linear-gradient(135deg, #d6b24a, #b58b31);
+    color: #100c05;
+}
+
+/* LIGHT THEME */
+body.light {
+    background: #f8f4ee;
+    color: #232323;
+}
+
+body.light .page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(255, 196, 120, 0.18), transparent 20%),
+        radial-gradient(circle at top right, rgba(255, 160, 122, 0.16), transparent 18%),
+        #f8f4ee;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+}
+
+body.light .app-shell {
+    width: 100%;
+    max-width: 980px;
+}
+
+body.light .brand h1 {
+    color: #1d1d1d;
+}
+
+body.light .brand p,
+body.light .section-label,
+body.light .goal-subtitle,
+body.light .recipe-card small,
+body.light .voice-status {
+    color: #6e675a;
+}
+
+body.light .brand-icon,
+body.light .goal-card,
+body.light .ingredient-input-row input,
+body.light textarea,
+body.light .chip,
+body.light .recipe-card,
+body.light .add-btn,
+body.light .theme-toggle,
+body.light .voice-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ddd2bf;
+    color: #232323;
+}
+
+body.light .goal-card.active,
+body.light .chip.active {
+    border-color: #caa94a;
+    background: linear-gradient(135deg, #e9c86d, #d0a746);
+    color: #16120a;
+}
+
+body.light .tag {
+    background: linear-gradient(135deg, #f0c96f, #dda63f);
+    color: #1d170a;
+}
+
+body.light .generate-btn {
+    background: linear-gradient(135deg, #e1bb5a, #cb9440);
+    color: #100c05;
+}
+
+body.light .voice-btn.primary,
+body.light .voice-btn.listening {
+    background: linear-gradient(135deg, #e1bb5a, #cb9440);
+    color: #100c05;
+}
+
+body.light .ingredient-input-row input::placeholder,
+body.light textarea::placeholder {
+    color: #8a7f70;
+}
+
+/* COMMON */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+.theme-toggle {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.brand p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    letter-spacing: 1.6px;
+}
+
+.section {
+    margin-bottom: 28px;
+}
+
+.field-voice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.voice-btn {
+    min-height: 46px;
+    border-radius: 999px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.field-voice-btn {
+    width: 72px;
+    height: 64px;
+    border-radius: 14px;
+    font-size: 24px;
+    flex: 0 0 auto;
+}
+
+.voice-status {
+    margin: -4px 0 0;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.voice-btn.listening {
+    animation: voicePulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes voicePulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(214, 178, 74, 0);
+    }
+    to {
+        transform: scale(1.04);
+        box-shadow: 0 0 22px rgba(214, 178, 74, 0.35);
+    }
+}
+
+.section-label {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.ingredient-input-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+}
+
+.ingredient-input-row input {
+    flex: 1;
+    height: 64px;
+    border-radius: 14px;
+    padding: 0 22px;
+    font-size: 17px;
+    outline: none;
+}
+
+.add-btn {
+    width: 72px;
+    height: 64px;
+    border-radius: 14px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.ingredient-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.remove-btn {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.goal-card {
+    border-radius: 18px;
+    padding: 20px;
+    min-height: 118px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-1px);
+}
+
+.goal-emoji {
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.goal-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.slider-wrap span {
+    min-width: 24px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #d5b14d;
+}
+
+.slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: #c9a545;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 16px;
+    padding: 18px 20px;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+}
+
+.generate-btn {
+    width: 100%;
+    height: 66px;
+    border: none;
+    border-radius: 18px;
+    font-size: 28px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.recipe-card {
+    border-radius: 18px;
+    padding: 22px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.recipe-card h3,
+.recipe-card h2 {
+    margin-top: 0;
+}
+
+.nutrition-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 8px;
+}
+
+.nutrition-pills span {
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(214, 178, 74, 0.16);
+    color: #d6b24a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.recipe-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #2f260f, #caa94a);
+}
+
+.detail-image {
+    height: 340px;
+}
+
+.image-fallback {
+    object-fit: contain;
+    padding: 24px;
+}
+
+@media (max-width: 900px) {
+    .goal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .generate-btn {
+        font-size: 22px;
+    }
+}
