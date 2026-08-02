@@ -24,5 +24,5 @@ AI Recipe Generator is a smart kitchen assistant that recommends recipes by dish
 
 ```bash
 cd ai-recipe-generator
-./venv/bin/uvicorn app.main:app --reload --port 8001
+./venv/bin/uvicorn app.main:app --reload --port 8000
 

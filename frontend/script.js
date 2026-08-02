@@ -1,4 +1,4 @@
-console.log("RECIPE JS LOADED 8001");
+console.log("RECIPE JS LOADED 8000");
 let ingredientsList = [];
 let currentRecipe = null;
 let recognition = null;
@@ -357,7 +357,7 @@ async function generate() {
         const servings = parseInt(document.getElementById("servings").value || "2");
         const extraPrompt = document.getElementById("extraPrompt").value.trim();
 
-        const response = await fetch("http://127.0.0.1:8001/generate", {
+        const response = await fetch("http://127.0.0.1:8000/generate", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -435,7 +435,7 @@ async function generate() {
 async function getRecipe(recipeId) {
     try {
         const servings = parseInt(document.getElementById("servings").value || "2");
-        const res = await fetch(`http://127.0.0.1:8001/recipe/${recipeId}?servings=${servings}`);
+        const res = await fetch(`http://127.0.0.1:8000/recipe/${recipeId}?servings=${servings}`);
         const recipe = await res.json();
 
         const outputDiv = document.getElementById("output");
